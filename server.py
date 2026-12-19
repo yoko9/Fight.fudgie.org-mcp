@@ -7,13 +7,29 @@ from fastmcp import FastMCP
 BASE = "https://fight.fudgie.org/search/api"
 MAX_CHARS = 12000  # hard cap per tool result, keeps token use small
 
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+    ),
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Referer": "https://fight.fudgie.org/search/about/",
+}
+
 mcp = FastMCP("fudgie-fight")
 
 
 def _get(path: str, params: dict | None = None) -> str:
     params = {k: v for k, v in (params or {}).items() if v not in (None, "")}
     try:
-        r = httpx.get(f"{BASE}{path}", params=params, timeout=60, follow_redirects=True)
+        r = httpx.get(
+            f"{BASE}{path}",
+            params=params,
+            headers=HEADERS,
+            timeout=60,
+            follow_redirects=True,
+        )
         r.raise_for_status()
         text = json.dumps(r.json(), ensure_ascii=False)
     except Exception as e:
