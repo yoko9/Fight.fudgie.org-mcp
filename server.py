@@ -8,13 +8,8 @@ BASE = "https://fight.fudgie.org/search/api"
 MAX_CHARS = 12000  # hard cap per tool result, keeps token use small
 
 HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-        "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-    ),
-    "Accept": "application/json, text/plain, */*",
-    "Accept-Language": "en-US,en;q=0.9",
-    "Referer": "https://fight.fudgie.org/search/about/",
+    "User-Agent": "Fight-MCP/1.0",
+    "Accept": "application/json",
 }
 
 mcp = FastMCP("fudgie-fight")
